@@ -2,6 +2,7 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import { Picker } from "@react-native-picker/picker";
 import { addMonths, format, isSameMonth, parseISO, startOfMonth } from "date-fns";
 import { ptBR } from "date-fns/locale";
+import { LinearGradient } from "expo-linear-gradient";
 import React, { useEffect, useMemo, useState } from "react";
 import {
   Alert,
@@ -139,26 +140,19 @@ export default function HomeScreen() {
 
   return (
     <SafeAreaView style={styles.safe}>
-      <StatusBar barStyle="dark-content" backgroundColor="#ffffff" />
+      <StatusBar barStyle="light-content" backgroundColor="#0b315a" />
       <KeyboardAvoidingView
         style={{ flex: 1 }}
         behavior={Platform.OS === "ios" ? "padding" : undefined}
       >
-        <View style={styles.container}>
+        {/* Cabeçalho com gradiente azul */}
+        <LinearGradient colors={["#0b315a", "#5a8fdc"]} style={styles.header}>
           <Text style={styles.h1}>Controle de Gastos</Text>
+          <Text style={styles.monthTitle}>{monthTitle}</Text>
+        </LinearGradient>
 
-          {/* Navegação de mês */}
-          <View style={styles.monthRow}>
-            <TouchableOpacity onPress={prevMonth} style={styles.monthBtn}>
-              <Text style={styles.monthBtnText}>‹</Text>
-            </TouchableOpacity>
-            <Text style={styles.monthTitle}>{monthTitle}</Text>
-            <TouchableOpacity onPress={nextMonth} style={styles.monthBtn}>
-              <Text style={styles.monthBtnText}>›</Text>
-            </TouchableOpacity>
-          </View>
-
-          {/* Total com imagem */}
+        <View style={styles.container}>
+          {/* Total */}
           <View style={styles.totalCard}>
             <View style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
               <Image
@@ -235,46 +229,35 @@ export default function HomeScreen() {
 }
 
 const styles = StyleSheet.create({
-  safe: { flex: 1, backgroundColor: "#ffffff" },
-  container: { 
-    flex: 1, 
-    padding: 20, 
-    gap: 12,
-    paddingTop: Platform.OS === "android" ? StatusBar.currentHeight : 40, // 👈 margem adaptável
-  },
-
-  h1: { fontSize: 26, fontWeight: "700", color: "#0b315a", marginTop: 4 },
-
-  monthRow: {
-    flexDirection: "row",
+  safe: { flex: 1, backgroundColor: "#f3f6fb" },
+  header: {
+    paddingVertical: 40,
     alignItems: "center",
-    justifyContent: "space-between",
-    marginTop: 6,
+    borderBottomLeftRadius: 20,
+    borderBottomRightRadius: 20,
+    elevation: 4,
   },
-  monthBtn: {
-    width: 36,
-    height: 36,
-    borderRadius: 10,
-    backgroundColor: "#EDF2F7",
-    alignItems: "center",
-    justifyContent: "center",
-  },
-  monthBtnText: { fontSize: 22, color: "#0b315a", fontWeight: "700" },
-  monthTitle: { fontSize: 18, fontWeight: "600", color: "#1f2937" },
+  h1: { fontSize: 26, fontWeight: "700", color: "#fff" },
+  monthTitle: { fontSize: 16, color: "#fff", marginTop: 4 },
+  container: { flex: 1, padding: 20, gap: 12 },
 
   totalCard: {
-    backgroundColor: "#F9FAFB",
+    backgroundColor: "#ffffff",
     borderRadius: 14,
     padding: 16,
     borderWidth: 1,
     borderColor: "#E5E7EB",
+    shadowColor: "#000",
+    shadowOpacity: 0.05,
+    shadowRadius: 4,
+    elevation: 2,
   },
   totalLabel: { fontSize: 16, color: "#6b7280" },
-  totalValue: { fontSize: 22, fontWeight: "800", color: "#111827" },
+  totalValue: { fontSize: 22, fontWeight: "800", color: "#0b315a" },
 
   inputColumn: { flexDirection: "column", gap: 10, marginTop: 10 },
   input: {
-    backgroundColor: "#FFFFFF",
+    backgroundColor: "#ffffff",
     borderWidth: 1,
     borderColor: "#E5E7EB",
     borderRadius: 10,
@@ -287,7 +270,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: "#E5E7EB",
     borderRadius: 10,
-    backgroundColor: "#FFFFFF",
+    backgroundColor: "#ffffff",
   },
   picker: { width: "100%" },
 
@@ -300,7 +283,7 @@ const styles = StyleSheet.create({
   addBtnText: { color: "#fff", fontWeight: "700", fontSize: 16 },
 
   card: {
-    backgroundColor: "#FFFFFF",
+    backgroundColor: "#ffffff",
     borderRadius: 14,
     padding: 14,
     borderWidth: 1,
@@ -310,7 +293,7 @@ const styles = StyleSheet.create({
     justifyContent: "space-between",
     marginTop: 10,
   },
-  cardTitle: { fontSize: 16, fontWeight: "600", color: "#111827" },
+  cardTitle: { fontSize: 16, fontWeight: "600", color: "#0b315a" },
   cardSub: { fontSize: 13, color: "#6b7280", marginTop: 2 },
   cardValue: { fontSize: 16, fontWeight: "700", color: "#b91c1c" },
 
@@ -318,11 +301,11 @@ const styles = StyleSheet.create({
     marginTop: 8,
     borderWidth: 1,
     borderColor: "#E5E7EB",
-    backgroundColor: "#F9FAFB",
+    backgroundColor: "#ffffff",
     paddingVertical: 12,
     borderRadius: 12,
     alignItems: "center",
   },
-  resetText: { color: "#111827", fontWeight: "700" },
+  resetText: { color: "#0b315a", fontWeight: "700" },
   empty: { textAlign: "center", color: "#6b7280", marginTop: 16 },
 });

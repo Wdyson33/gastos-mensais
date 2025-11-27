@@ -4,6 +4,7 @@ import { Colors } from "@/constants/theme";
 import { useColorScheme } from "@/hooks/use-color-scheme";
 import { Tabs } from "expo-router";
 import React from "react";
+import { Image } from "react-native";
 
 export default function TabLayout() {
   const colorScheme = useColorScheme();
@@ -22,7 +23,15 @@ export default function TabLayout() {
         options={{
           title: "Home",
           tabBarIcon: ({ color }) => (
-            <IconSymbol size={28} name="house.fill" color={color} />
+            <Image
+              source={require("../../assets/images/home.png")}
+              style={{
+                width: 28,
+                height: 28,
+                tintColor: color, // deixa o ícone seguir o tema (ativo/inativo)
+              }}
+              resizeMode="contain"
+            />
           ),
         }}
       />
@@ -32,8 +41,16 @@ export default function TabLayout() {
         name="metas"
         options={{
           title: "Metas",
-          tabBarIcon: ({ color }) => (
-            <IconSymbol size={28} name="flag.fill" color={color} />
+          tabBarIcon: ({ color, size }) => (
+            <Image
+              source={require("../../assets/images/target.png")}
+              style={{
+                width: size ?? 28,
+                height: size ?? 28,
+                tintColor: color, // deixa o ícone seguir o tema (ativo/inativo)
+              }}
+              resizeMode="contain"
+            />
           ),
         }}
       />
@@ -44,7 +61,15 @@ export default function TabLayout() {
         options={{
           title: "Relatório",
           tabBarIcon: ({ color }) => (
-            <IconSymbol size={28} name="chart.pie.fill" color={color} />
+            <Image
+              source={require("../../assets/images/dashboard.png")}
+              style={{
+                width: 28,
+                height: 28,
+                tintColor: color, // deixa o ícone seguir o tema (ativo/inativo)
+              }}
+              resizeMode="contain"
+            />
           ),
         }}
       />
@@ -55,7 +80,15 @@ export default function TabLayout() {
         options={{
           title: "Dicas",
           tabBarIcon: ({ color }) => (
-            <IconSymbol size={28} name="lightbulb.fill" color={color} />
+            <Image
+              source={require("../../assets/images/lamp.png")}
+              style={{
+                width: 28,
+                height: 28,
+                tintColor: color, // deixa o ícone seguir o tema (ativo/inativo)
+              }}
+              resizeMode="contain"
+            />
           ),
         }}
       />
